@@ -1,8 +1,24 @@
+/*
+===============================================================================
+DDL Script: Create Gold Layer Tables
+===============================================================================
+Script Purpose:
+    This script creates Tables for the Gold layer in the data warehouse.
+    The Gold layer represents the final dimension and fact tables (Star Schema)
+
+    Each Table performs transformations and combines data from the Silver layer
+    to produce a clean, enriched, and business-ready dataset.
+
+Usage:
+    - These Tables can be queried directly for analytics and reporting.
+===============================================================================
+*/
+
 print '-----------------------------------------------';
 print '>> CREATING dim_customers TABLE'
 print '-----------------------------------------------';
 SELECT
-	row_number() over(order by ci.cst_id) as cust_key,
+	row_number() over(order by ci.cst_id) as cust_key,		-- Surrogate key
 	ci.cst_id as customer_id,
 	ci.cst_key as customer_number,
 	ci.cst_firstname as first_name,
@@ -26,7 +42,7 @@ print '>> CREATING dim_products TABLE'
 print '-----------------------------------------------';
 
 SELECT 
-	row_number() over(order by prd.prd_start_dt,prd.prd_key) as prd_key,
+	row_number() over(order by prd.prd_start_dt,prd.prd_key) as prd_key,		-- Surrogate key
 	prd.prd_id as product_id,
 	prd.prd_key as product_key,
 	prd.prd_nm as name,
